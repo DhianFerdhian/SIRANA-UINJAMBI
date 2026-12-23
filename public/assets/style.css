@@ -1,0 +1,1315 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+body {
+    background: #f0f2f5;
+    color: #333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ============================================
+   LOGIN & REGISTER (HALAMAN)
+   ============================================ */
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #1a3d7c;
+}
+
+.login-box label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: all 0.25s ease;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #1a3d7c;
+    box-shadow: 0 0 0 3px rgba(26, 61, 124, 0.15);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #1a3d7c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.login-box button:hover {
+    background: #0f2a5a;
+}
+
+.login-box button:active {
+    opacity: 0.5;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.bg-login {
+    background: linear-gradient(135deg, #1a3d7c 0%, #0f2a5a 100%);
+    min-height: 100vh;
+    padding-top: 60px;
+}
+
+.login-box .subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.login-box .login-footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-box .login-footer a {
+    color: #1a3d7c;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.login-box .login-footer a:hover {
+    color: #0f2a5a;
+}
+
+/* ============================================
+   NAVBAR (APP / ADMIN)
+   ============================================ */
+.navbar {
+    background: #1a3d7c;
+    color: #fff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar a {
+    color: #fff;
+    margin-left: 20px;
+    transition: opacity 0.2s;
+}
+
+.navbar a:hover {
+    opacity: 0.75;
+}
+
+.btn-logout-nav {
+    background: #dc3545;
+    padding: 6px 15px !important;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-logout-nav:hover {
+    background: #b02a37;
+}
+
+/* ============================================
+   NAVBAR (PUBLIK)
+   ============================================ */
+.navbar-public {
+    background: #1a3d7c;
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-public .logo {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.navbar-public .nav-links a {
+    color: #fff;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.navbar-public .nav-links a:hover {
+    opacity: 0.75;
+}
+
+/* MENU AKTIF (KUNING TEBAL) - HANYA LINK TEKS, BUKAN TOMBOL LOGIN/DAFTAR */
+.navbar-public .nav-links a.active:not(.btn-login):not(.btn-register),
+.navbar a.active:not(.btn-logout-nav) {
+    font-weight: 900;
+    color: #ffc107;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   TOMBOL PUBLIK (LOGIN & REGISTER)
+   ============================================ */
+.btn-login,
+.btn-register {
+    padding: 8px 18px !important;
+    border-radius: 5px;
+    font-weight: 600;
+    margin-left: 15px !important;
+    transition: all 0.2s ease;
+}
+
+.btn-login {
+    border: 2px solid #fff;
+}
+
+.btn-login:hover {
+    background: #fff;
+    color: #1a3d7c !important;
+}
+
+.btn-register {
+    background: #05a2f6;
+    color: #0f2a5a;
+    border: 2px solid #05a2f6;
+}
+
+.btn-register:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #0f2a5a;
+}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: #1a3d7c;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* ============================================
+   TABLE
+   ============================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th,
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+table th {
+    background: #1a3d7c;
+    color: #fff;
+}
+
+table tr {
+    transition: background 0.2s ease;
+}
+
+table tr:hover {
+    background: #eef2f8;
+}
+
+/* ============================================
+   BUTTONS (GLOBAL)
+   ============================================ */
+.btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    transition: opacity 0.2s ease, background 0.2s ease;
+    text-decoration: none;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.btn:active {
+    opacity: 0.5;
+}
+
+.btn-primary {
+    background: #1a3d7c;
+}
+
+.btn-primary:hover {
+    background: #0f2a5a;
+    opacity: 1;
+}
+
+.btn-success {
+    background: #05a2f6;
+    color: #0f2a5a;
+    border: 1px solid #05a2f6;
+}
+
+.btn-success:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #0f2a5a;
+    opacity: 1;
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+
+.btn-danger:hover {
+    background: #b02a37;
+    opacity: 1;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+    opacity: 1;
+}
+
+/* ============================================
+   FORM
+   ============================================ */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #1a3d7c;
+    box-shadow: 0 0 0 3px rgba(26, 61, 124, 0.12);
+}
+
+.btn-submit {
+    background: #1a3d7c;
+    color: #fff;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: #0f2a5a;
+}
+
+.btn-submit:active {
+    opacity: 0.5;
+}
+
+/* ============================================
+   BADGE
+   ============================================ */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #fff;
+    display: inline-block;
+}
+
+.badge-pending {
+    background: #ffc107;
+    color: #333;
+}
+
+.badge-disetujui {
+    background: #28a745;
+}
+
+.badge-ditolak {
+    background: #dc3545;
+}
+
+/* ============================================
+   ALERT
+   ============================================ */
+.alert {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    animation: slideDown 0.4s ease-out;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    color: #856404;
+    border-left: 4px solid #ffc107;
+}
+
+/* ============================================
+   HERO (PUBLIK)
+   ============================================ */
+.hero {
+    background: linear-gradient(135deg, #1a3d7c 0%, #0f2a5a 100%);
+    color: #fff;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    animation: rotateGlow 20s linear infinite;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.btn-hero {
+    display: inline-block;
+    background: #05a2f6;
+    color: #0f2a5a;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    margin: 5px;
+    transition: opacity 0.2s ease, background 0.2s ease;
+    box-shadow: 0 4px 15px rgba(5, 162, 246, 0.3);
+    border: 2px solid #05a2f6;
+}
+
+.btn-hero:hover {
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #0f2a5a;
+}
+
+.btn-hero:active {
+    opacity: 0.5;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: #1a3d7c;
+}
+
+.btn-outline:active {
+    opacity: 0.5;
+}
+
+/* ============================================
+   SECTION TITLE
+   ============================================ */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    color: #1a3d7c;
+    margin: 40px 0 25px;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #1a3d7c;
+    margin: 12px auto 0;
+    border-radius: 2px;
+    animation: expandWidth 0.6s ease-out;
+}
+
+/* ============================================
+   STAT CARD (DASHBOARD)
+   ============================================ */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 5px solid #1a3d7c;
+    transition: all 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card.stat-warning {
+    border-left-color: #ffc107;
+}
+
+.stat-card.stat-success {
+    border-left-color: #28a745;
+}
+
+.stat-card.stat-danger {
+    border-left-color: #dc3545;
+}
+
+.stat-card.stat-info {
+    border-left-color: #17a2b8;
+}
+
+.stat-icon {
+    font-size: 32px;
+    width: 50px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1);
+}
+
+.stat-info h3 {
+    font-size: 26px;
+    color: #1a3d7c;
+    margin-bottom: 3px;
+}
+
+.stat-info p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ============================================
+   MENU CARD (USER DASHBOARD)
+   ============================================ */
+.menu-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    color: #1a3d7c;
+    text-align: center;
+    transition: all 0.25s ease;
+    border-top: 4px solid #1a3d7c;
+    display: block;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.menu-card h3 {
+    color: #1a3d7c;
+    font-size: 16px;
+}
+
+/* ============================================
+   RUANGAN / BARANG GRID & CARD
+   ============================================ */
+.ruangan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.ruangan-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    transition: all 0.3s ease;
+    border-top: 4px solid #1a3d7c;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    word-wrap: break-word;
+}
+
+.ruangan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.ruangan-img-wrapper {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    background: #f0f2f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ruangan-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.ruangan-card:hover .ruangan-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.ruangan-img-placeholder {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: #eef2f8;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.ruangan-card h3 {
+    color: #1a3d7c;
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ruangan-card p {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ruangan-card .status-badge {
+    margin-top: auto;
+    align-self: center;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.status-tersedia {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ============================================
+   KALENDER
+   ============================================ */
+.kalender-wrapper {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 50px;
+}
+
+.kalender-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f2f5;
+}
+
+.kalender-nav h3 {
+    color: #1a3d7c;
+    font-size: 20px;
+}
+
+.nav-btn {
+    background: #1a3d7c;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #0f2a5a;
+}
+
+.nav-btn:active {
+    opacity: 0.5;
+}
+
+.kalender {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.kalender .header {
+    background: #1a3d7c;
+    color: #fff;
+    text-align: center;
+    padding: 12px 5px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.kalender .day {
+    background: #fff;
+    padding: 10px;
+    min-height: 100px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    font-size: 13px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.kalender .day:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 2;
+}
+
+.kalender .day.empty {
+    background: #fafafa;
+    border: none;
+}
+
+.kalender .day.empty:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.kalender .day.available {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.kalender .day.booked {
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.kalender .day.today {
+    border: 2px solid #1a3d7c;
+    box-shadow: 0 0 0 3px rgba(26, 61, 124, 0.15);
+}
+
+.kalender .day strong {
+    display: block;
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.kalender .event-list {
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.kalender .empty-label {
+    font-size: 11px;
+    color: #28a745;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.kalender-legend {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #666;
+}
+
+.kalender-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-available {
+    background: #bbf7d0;
+    border: 1px solid #28a745;
+}
+
+.dot-booked {
+    background: #fecaca;
+    border: 1px solid #dc3545;
+}
+
+.dot-today {
+    background: #fff;
+    border: 2px solid #1a3d7c;
+}
+
+/* ============================================
+   CTA SECTION
+   ============================================ */
+.cta-section {
+    background: linear-gradient(135deg, #1a3d7c 0%, #0f2a5a 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.cta-section h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.cta-section p {
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+/* ============================================
+   FOOTER PUBLIK
+   ============================================ */
+.footer-public {
+    background: #0f2a5a;
+    color: #fff;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.footer-public p {
+    margin: 5px 0;
+}
+
+.footer-app {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+/* ============================================
+   FILTER TABS
+   ============================================ */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    padding: 8px 18px;
+    background: #fff;
+    color: #666;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #ddd;
+    transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+    background: #f0f2f5;
+}
+
+.filter-tab:active {
+    opacity: 0.6;
+}
+
+.filter-tab.active {
+    background: #1a3d7c;
+    color: #fff;
+    border-color: #1a3d7c;
+}
+
+/* ============================================
+   DETAIL TABLE
+   ============================================ */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table th {
+    width: 180px;
+    background: #f8f9fa;
+    color: #1a3d7c;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+}
+
+.detail-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+/* ============================================
+   ANIMATIONS (KEYFRAMES)
+   ============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandWidth {
+    from { width: 0; opacity: 0; }
+    to { width: 60px; opacity: 1; }
+}
+
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   CAROUSEL KALENDER
+   ============================================ */
+.kalender-carousel-container {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 50px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.kalender-slider {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 100%;
+}
+
+.kalender-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kalender-slide-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #eee;
+    width: 100%;
+}
+
+.kalender-slide-header h3 {
+    color: #1a3d7c;
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.kalender-slide-header p {
+    color: #666;
+    font-size: 14px;
+}
+
+.carousel-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.carousel-btn {
+    background: #1a3d7c;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carousel-btn:hover {
+    background: #0f2a5a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 61, 124, 0.3);
+}
+
+.carousel-btn:active {
+    opacity: 0.55;
+}
+
+.carousel-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.carousel-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ccc;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.carousel-dot.active {
+    background: #1a3d7c;
+    width: 25px;
+    border-radius: 5px;
+}
+
+.kalender-slide .kalender {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.kalender .event-item {
+    background: #dc3545;
+    color: #fff;
+    padding: 6px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.kalender .event-item strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.kalender .event-item span {
+    display: block;
+    opacity: 0.9;
+}
+
+/* ============================================
+   EFEK HANYA MENU NAVIGASI TEKS SAAT DIKLIK/AKTIF
+   ============================================ */
+.navbar a:not(.btn-logout-nav):not(.btn-login):not(.btn-register):active,
+.navbar a:not(.btn-logout-nav):not(.btn-login):not(.btn-register):focus,
+.navbar-public .nav-links a:not(.btn-login):not(.btn-register):active,
+.navbar-public .nav-links a:not(.btn-login):not(.btn-register):focus {
+    font-weight: 900 !important;
+    color: #ffc107 !important;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5), 0 0 5px rgba(0, 0, 0, 0.3) !important;
+    opacity: 1 !important;
+}
+
+.navbar a.active:not(.btn-logout-nav):not(.btn-login):not(.btn-register),
+.navbar-public .nav-links a.active:not(.btn-login):not(.btn-register) {
+    font-weight: 900 !important;
+    color: #ffc107 !important;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Tombol Login & Daftar dipaksa tetap normal saat diklik/fokus/hover */
+.navbar-public .nav-links a.btn-login:active,
+.navbar-public .nav-links a.btn-login:focus,
+.navbar-public .nav-links a.btn-login:hover,
+.btn-login:active,
+.btn-login:focus {
+    color: #1a3d7c !important;
+    background: #fff !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.navbar-public .nav-links a.btn-register:active,
+.navbar-public .nav-links a.btn-register:focus,
+.navbar-public .nav-links a.btn-register:hover,
+.btn-register:active,
+.btn-register:focus {
+    color: #0f2a5a !important;
+    background: #0284c7 !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+/* Tombol lain (berbayang): hanya pudar saat ditekan, tanpa kuning */
+button:active,
+.btn:active,
+.btn-submit:active,
+.btn-hero:active,
+.btn-logout-nav:active,
+.nav-btn:active,
+.filter-tab:active,
+.login-box button:active,
+.btn-warning:active,
+.btn-success:active,
+.btn-primary:active,
+.btn-danger:active {
+    opacity: 0.5 !important;
+}
+
+/* Tombol logout tetap putih saat ditekan */
+.navbar a.btn-logout-nav:active,
+.navbar a.btn-logout-nav.active,
+.navbar a.btn-logout-nav:focus {
+    color: #fff !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .navbar-public {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .navbar-public .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navbar-public .nav-links a {
+        margin: 0 8px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .kalender .day {
+        min-height: 70px;
+        padding: 5px;
+        font-size: 11px;
+    }
+
+    .kalender .header {
+        padding: 8px 3px;
+        font-size: 12px;
+    }
+
+    .carousel-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ruangan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ruangan-img-wrapper,
+    .ruangan-img-placeholder {
+        height: 200px;
+    }
+}
